@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <title data-en-title="Container CBM Calculator & Free Quote - Ruizhixiang Supply Chain">装柜体积测算与在线报价 - 瑞之象供应链管理（青岛）有限公司</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="瑞之象供应链,牙买加物流,牙买加海运,金斯顿双清包税,牙买加DDP,牙买加清关,牙买加海外仓,临沂集货仓,光伏出口牙买加" name="keywords">
+    <meta content="瑞之象供应链管理（青岛）有限公司专注于中国与牙买加国际贸易及物流服务，在临沂、济南设有分公司，拥有国内临沂集货仓及牙买加金斯顿3600平海外仓，提供海运、空运、DDP双清包税到门及源头代采购服务。" name="description">
+
+    <link href="assets/logo.svg" rel="icon" type="image/svg+xml">
+    <link href="lib/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="lib/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Topbar Start (HTML Codex Faster Sister-Template Pattern) -->
+    <div class="container-fluid rzx-topbar text-white d-none d-lg-block">
+        <div class="row py-2 px-lg-5 align-items-center">
+            <div class="col-lg-7 text-start">
+                <div class="d-inline-flex align-items-center">
+                    <span><i class="fa fa-building text-secondary me-2"></i><span data-en="Ruizhixiang Supplychain (Qingdao) Co., Ltd.">瑞之象供应链管理（青岛）有限公司</span></span>
+                    <span class="px-3 text-white-50">|</span>
+                    <span><i class="fa fa-map-marker-alt text-secondary me-2"></i><span data-en="Qingdao HQ · Linyi Hub · Jinan · Kingston 3,600㎡ Hub">青岛总部 · 临沂自营集货仓 · 济南分公司 · 牙买加金斯顿 3,600㎡ 海外仓</span></span>
+                </div>
+            </div>
+            <div class="col-lg-5 text-end">
+                <div class="d-inline-flex align-items-center">
+                    <span><i class="fa fa-anchor text-secondary me-2"></i><span data-en="Direct Weekly Sailings to Port of Kingston (JMKIN)">中国 — 牙买加金斯顿港周班直航 &amp; DDP 双清包税</span></span>
+                    <span class="px-3 text-white-50">|</span>
+                    <a href="quote.html" class="text-secondary fw-bold" data-en="CBM Calculator &rarr;">在线配柜测算 &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow border-top border-5 border-primary sticky-top p-0">
+        <a href="index.html" class="navbar-brand bg-primary d-flex align-items-center px-4 px-lg-5">
+            <img src="assets/logo-light.svg" alt="瑞之象供应链" class="me-3">
+            <h2 class="mb-0 text-white fs-4" data-en="RUIZHIXIANG">瑞之象供应链</h2>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                <a href="index.html" class="nav-item nav-link" data-en="Home">首页</a>
+                <a href="about.html" class="nav-item nav-link" data-en="About">关于我们</a>
+                <a href="service.html" class="nav-item nav-link" data-en="Services">服务项目</a>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" data-en="Jamaica Line">牙买加专线</a>
+                    <div class="dropdown-menu fade-up m-0">
+                        <a href="feature.html" class="dropdown-item" data-en="Customs &amp; Tax Guide">清关与免税须知</a>
+                        <a href="cases.html" class="dropdown-item" data-en="Loading Cases (15)">15组装柜实拍案例</a>
+                        <a href="quote.html" class="dropdown-item active" data-en="CBM &amp; Free Quote">配柜体积测算与报价</a>
+                    </div>
+                </div>
+                <a href="cases.html" class="nav-item nav-link" data-en="Field Cases">装柜实拍</a>
+                <a href="contact.html" class="nav-item nav-link" data-en="Contact">联系我们</a>
+            </div>
+            <div class="d-none d-xl-flex align-items-center pe-3">
+                <a href="quote.html" class="btn btn-secondary py-2 px-4 me-2" style="height:auto;" data-en="Get Rate">获取运价</a>
+            </div>
+            <div class="ps-4 ps-xl-0 pb-3 pb-lg-0 pe-lg-4">
+                <button type="button" class="btn btn-outline-primary py-2 px-3 rzx-lang-toggle" style="height:auto;">EN</button>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header py-5">
+        <div class="container py-5">
+            <h1 class="display-4 text-white mb-3 animated slideInDown" data-en="Container CBM Calculator & Rate Quote">在线装柜体积测算与专线询价</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a class="text-white" href="index.html" data-en="Home">首页</a></li>
+                    <li class="breadcrumb-item text-white active" aria-current="page" data-en="CBM & Quote">配柜测算与报价</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- CBM Calculator Start -->
+    <div class="container-xxl py-5">
+        <div class="container py-4">
+            <div>
+                <h6 class="text-secondary mb-2 rzx-sec-rule" data-en="Container Load &amp; CBM Estimator">集装箱装柜体积（CBM）与箱型测算工具</h6>
+                <h1 class="mb-3" data-en="Estimate 20GP / 40GP / 40HQ Container Utilization">输入货物包装尺寸，自动推荐最优柜型方案</h1>
+                <p class="mb-4" data-en="Load one of our verified China-Jamaica container templates below or enter your own dimensions, then sync the cargo list directly into the inquiry form below.">可点击下方典型装柜模板快速体验（如光伏 + C型钢 + PVC管三层混装），或输入实际外包装长宽高，一键将货物明细同步至下方询价单：</p>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <button type="button" class="btn btn-outline-primary btn-sm px-3 py-2" data-cbm-preset="solar_mix" data-en="Preset 1: Solar PV + C-Steel + PVC 3-Tier Mix">模板 1：隆基光伏 + C型钢 + PVC管三层混装</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm px-3 py-2" data-cbm-preset="dg_bess" data-en="Preset 2: Lithium BESS + Inverter DG Crates">模板 2：储能锂电池 + 逆变器危包木箱</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm px-3 py-2" data-cbm-preset="wheels_40hq" data-en="Preset 3: 22.5&quot; Forged Wheels Full 40HQ">模板 3：22.5寸重汽锻造铝轮毂满柜</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm px-3 py-2" data-cbm-preset="lcl_hardware" data-en="Preset 4: Multi-Factory Hardware LCL">模板 4：临沂仓多厂五金百货散货拼箱</button>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="bg-light p-4 h-100 border-top border-4 border-primary">
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-3">
+                                <thead class="bg-primary text-white">
+                                    <tr>
+                                        <th style="min-width:190px;" data-en="Commodity / Crate Name">货物品名 / 包装形式</th>
+                                        <th style="width:88px;" data-en="L (cm)">长(cm)</th>
+                                        <th style="width:88px;" data-en="W (cm)">宽(cm)</th>
+                                        <th style="width:88px;" data-en="H (cm)">高(cm)</th>
+                                        <th style="width:82px;" data-en="Qty">件/托数</th>
+                                        <th style="width:96px;" data-en="Unit kg">单件重(kg)</th>
+                                        <th style="width:52px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cbmTableBody"></tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary py-2 px-4" id="cbmAddRowBtn" data-en="+ Add Cargo Item">+ 添加一项货物明细</button>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="bg-light p-4 border-top border-4 border-secondary h-100">
+                        <h5 class="mb-3" data-en="Real-Time Stowage Summary">实时配柜评估结果</h5>
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <div class="bg-white p-3">
+                                    <small class="text-muted d-block" data-en="Total Volume">预估总体积</small>
+                                    <h4 class="text-primary mb-0" id="cbmTotalVol">0.00 m³</h4>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-white p-3">
+                                    <small class="text-muted d-block" data-en="Total Gross Weight">预估总毛重</small>
+                                    <h4 class="text-primary mb-0" id="cbmTotalWt">0 kg</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3 border-start border-4 border-secondary mb-3">
+                            <small class="text-muted d-block" data-en="Recommended Channel / Equipment">推荐出运柜型与渠道</small>
+                            <strong class="text-dark" id="cbmRecBox">-</strong>
+                        </div>
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between small mb-1"><span>20GP (28 m³)</span><strong id="txt20gp">0%</strong></div>
+                            <div class="progress" style="height: 8px;"><div id="bar20gp" class="progress-bar bg-primary" style="width: 0%;"></div></div>
+                        </div>
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between small mb-1"><span>40GP (58 m³)</span><strong id="txt40gp">0%</strong></div>
+                            <div class="progress" style="height: 8px;"><div id="bar40gp" class="progress-bar bg-primary" style="width: 0%;"></div></div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between small mb-1"><span>40HQ (68 m³)</span><strong id="txt40hq">0%</strong></div>
+                            <div class="progress" style="height: 8px;"><div id="bar40hq" class="progress-bar bg-secondary" style="width: 0%;"></div></div>
+                        </div>
+                        <button type="button" class="btn btn-secondary w-100 py-3 fw-bold" id="cbmSyncToFormBtn" data-en="Sync Cargo List to Quote Form Below &darr;">将货物清单带入下方询价单 &darr;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CBM Calculator End -->
+
+    <!-- High-Contrast Split Quote Section (HTML Codex Faster + Logistica Pattern) Start -->
+    <div class="container-fluid bg-light py-5" id="quoteSection">
+        <div class="container py-4">
+            <div class="row g-0 shadow bg-white">
+                <div class="col-lg-5 p-4 p-lg-5 d-flex flex-column justify-content-between border-top border-5 border-secondary">
+                    <div>
+                        <h6 class="text-secondary mb-3 rzx-sec-rule" data-en="Freight &amp; Sourcing Consultation">中牙专线运价与代采核算</h6>
+                        <h2 class="mb-3" data-en="Get Direct China – Jamaica Landed Quote">获取中国至牙买加一手船期与全包报价</h2>
+                        <p class="mb-4" data-en="Whether shipping full containers of solar PV, lithium batteries, construction materials, auto parts, or consolidating multi-factory LCL cargo at our Linyi warehouse, our Qingdao and Kingston desks calculate a transparent all-in rate.">无论整柜出口光伏储能、建材管材、重汽轮毂、随车吊工程车，还是多家工厂散货送入山东临沂仓库集拼，均由青岛航线部与牙买加金斯顿清关团队联合核算一口价。</p>
+                        <div class="border-top pt-3 mb-3">
+                            <div class="d-flex mb-3">
+                                <i class="fa fa-check-square text-primary mt-1 me-3"></i>
+                                <div>
+                                    <strong class="d-block text-dark" data-en="Pre-Shipment Duty-Free &amp; DG Review">装船前免税发票与危包单证免费预审</strong>
+                                    <small class="text-muted" data-en="Verify JCA 0% solar duty wording &amp; UN3480/UN2794 battery docs up front.">提前核对牙买加光储 0% 关税英文品名及锂电 MSDS / 危包木箱合规性</small>
+                                </div>
+                            </div>
+                            <div class="d-flex">
+                                <i class="fa fa-check-square text-primary mt-1 me-3"></i>
+                                <div>
+                                    <strong class="d-block text-dark" data-en="110V/220V 50Hz &amp; Right-Hand-Drive QC">代采规格把关：50Hz 电网与右舵（RHD）车规</strong>
+                                    <small class="text-muted" data-en="Prevent costly wrong-voltage machinery or wrong-hand vehicle shipments.">在临沂仓与主机厂发运前逐项核验铭牌，彻底杜绝发错规格</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-light p-3 border-start border-4 border-primary">
+                        <small class="text-muted d-block" data-en="Four Direct Hubs Standing By">双端四城直营协同网络</small>
+                        <strong class="text-primary" data-en="Qingdao HQ · Linyi Warehouse · Jinan · Kingston 3,600㎡ Hub">青岛总部 · 临沂自营集货仓 · 济南 · 金斯顿 3,600㎡ 海外仓</strong>
+                    </div>
+                </div>
+                <div class="col-lg-7 bg-primary p-4 p-lg-5 text-white">
+                    <h4 class="text-white mb-2" data-en="Submit Cargo Details for Standardized Quote Sheet">填写货物概况（即刻生成双语标准询价单）</h4>
+                    <p class="small text-white-50 mb-4" data-en="Clear DDP all-in breakdown with zero hidden destination split charges.">清晰列明起运港、柜型/方数与目的港清关派送范围，无隐性目的港拆分收费</p>
+                    <form class="rzx-inquiry-form">
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <input type="text" name="client_name" required class="form-control border-0" placeholder="您的姓名 / 公司名称 *" data-en-ph="Your Name / Company *" style="height: 52px;">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="text" name="client_contact" required class="form-control border-0" placeholder="微信 / 手机号 / WhatsApp / 邮箱 *" data-en-ph="WeChat / Phone / WhatsApp / Email *" style="height: 52px;">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="text" name="origin_city" class="form-control border-0" placeholder="国内起运地（如：送临沂仓 / 青岛港）" data-en-ph="Origin (e.g. Linyi Hub / Qingdao Port)" style="height: 52px;">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <select name="service_type" class="form-select border-0" style="height: 52px;">
+                                    <option value="fcl_ddp" selected data-en="Ocean FCL DDP Door-to-Door (20GP/40HQ)">海运整柜 DDP 双清包税到门 (20GP/40HQ)</option>
+                                    <option value="dg_solar" data-en="Solar PV / Inverter / Lithium Battery Special Line">光伏 / 逆变器 / 储能电池专项合规专线</option>
+                                    <option value="lcl_linyi" data-en="Linyi Warehouse Multi-Vendor LCL DDP">临沂仓多厂散货集拼双清到门 (LCL)</option>
+                                    <option value="sourcing" data-en="China Factory Sourcing + Freight + Clearance">国内工厂代采购 + 国际运输 + 牙买加清关</option>
+                                    <option value="air" data-en="Express Air Freight to Kingston">中国至牙买加金斯顿国际空运双清</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <textarea id="rzxQuoteNotes" name="cargo_notes" rows="4" class="form-control border-0" placeholder="请填写货物品名、预估方数(CBM)与毛重、是否含电池或需实木打架加固..." data-en-ph="Commodity name, estimated CBM / gross weight, battery UN specs, or timber crating needs..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button class="btn btn-secondary w-100 py-3 fw-bold" type="submit" data-en="Generate China - Jamaica Inquiry Sheet">立即生成中牙专线标准询价单</button>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="rzx-quote-output bg-white text-dark p-4 mt-4 text-start d-none">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <strong class="text-primary" data-en="Inquiry Sheet Ready (Copy &amp; Send to Our Desk)">标准询价单已就绪（可一键复制发给业务团队）</strong>
+                            <button type="button" class="btn btn-sm btn-secondary rzx-copy-manifest" data-en="Copy Text">复制全文</button>
+                        </div>
+                        <pre class="mb-0 small text-dark" style="white-space: pre-wrap;"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- High-Contrast Split Quote Section End -->
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-light footer pt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-4" data-en="Ruizhixiang Supply Chain">瑞之象供应链管理（青岛）有限公司</h4>
+                    <p class="mb-2 text-white-50">Ruizhixiang Supplychain Management (Qingdao) Co., Ltd.</p>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt text-secondary me-3"></i><span data-en="HQ: Qingdao | Branches: Linyi, Jinan">总部：山东青岛 ｜ 分公司：山东临沂、山东济南</span></p>
+                    <p class="mb-2"><i class="fa fa-warehouse text-secondary me-3"></i><span data-en="Warehouses: Linyi Hub &amp; Kingston 3,600㎡ Hub">自控仓库：国内临沂集货仓 &amp; 牙买加 3,600㎡ 海外仓</span></p>
+                    <p class="mb-2"><i class="fa fa-comments text-secondary me-3"></i><span data-en="WeChat / WhatsApp: Pending Official Account">官方微信 / WhatsApp：待补充官方业务账号</span></p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4" data-en="Core Services">核心服务项目</h4>
+                    <a class="btn btn-link" href="service.html" data-en="Ocean &amp; Air Freight">国际海运整柜拼箱与空运</a>
+                    <a class="btn btn-link" href="service.html" data-en="DDP Door-to-Door">牙买加 DDP 双清包税到门</a>
+                    <a class="btn btn-link" href="service.html" data-en="Factory Sourcing &amp; Consolidation">国内源头代采购与临沂集货</a>
+                    <a class="btn btn-link" href="service.html" data-en="China-Jamaica Trade Agency">中牙双边进出口贸易代理</a>
+                    <a class="btn btn-link" href="feature.html" data-en="Kingston Customs &amp; 3,600㎡ Hub">金斯顿本土清关与海外仓分拨</a>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h4 class="text-light mb-4" data-en="Quick Links">快速导航</h4>
+                    <a class="btn btn-link" href="about.html" data-en="About Us">关于瑞之象</a>
+                    <a class="btn btn-link" href="feature.html" data-en="Jamaica Customs Guide">牙买加清关须知</a>
+                    <a class="btn btn-link" href="cases.html" data-en="15 Loading Cases">15组装柜实拍</a>
+                    <a class="btn btn-link" href="quote.html" data-en="CBM Calculator">装柜体积测算</a>
+                    <a class="btn btn-link" href="contact.html" data-en="Contact Offices">联系四城网点</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4" data-en="Key Export Sectors">优势承运货品</h4>
+                    <p class="mb-2" data-en="Solar PV Modules, Rails &amp; Mounting">· 光伏组件、支架与电站辅材</p>
+                    <p class="mb-2" data-en="Hybrid Inverters &amp; Lithium BESS (DG)">· 逆变器与储能锂电池（危包合规）</p>
+                    <p class="mb-2" data-en="Building Materials, PVC Pipes &amp; Hardware">· 工程建材、PVC 管材与五金卫浴</p>
+                    <p class="mb-2" data-en="Forged Wheels, Auto Parts &amp; Cranes">· 商用车轮毂汽配、随车吊工程车</p>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-7 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a class="border-bottom" href="index.html" data-en="Ruizhixiang Supplychain Management (Qingdao) Co., Ltd.">瑞之象供应链管理（青岛）有限公司</a> · <span data-en="Making China-Jamaica Trade Simpler &amp; More Reliable.">让中国与牙买加之间的贸易更简单，让国际物流更专业、更高效、更可靠。</span>
+                    </div>
+                    <div class="col-md-5 text-center text-md-end">
+                        Designed By <a class="border-bottom" href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-0 back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries (100% Local) -->
+    <script src="lib/jquery/jquery-3.4.1.min.js"></script>
+    <script src="lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/rzx-site.js"></script>
+</body>
+
+</html>
