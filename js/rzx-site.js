@@ -24,14 +24,12 @@
         document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
         try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
 
-        // Title swap
         var titleEl = document.querySelector("title[data-en-title]");
         if (titleEl) {
             if (!titleEl.dataset.zhTitle) titleEl.dataset.zhTitle = titleEl.textContent;
             titleEl.textContent = lang === "en" ? titleEl.dataset.enTitle : titleEl.dataset.zhTitle;
         }
 
-        // InnerHTML swap
         var nodes = document.querySelectorAll("[data-en]");
         for (var i = 0; i < nodes.length; i++) {
             var el = nodes[i];
@@ -41,24 +39,12 @@
             el.innerHTML = lang === "en" ? el.dataset.en : el.dataset.zh;
         }
 
-        // Placeholder swap
-        var inputs = document.querySelectorAll("[data-en-ph]");
-        for (var j = 0; j < inputs.length; j++) {
-            var inp = inputs[j];
-            if (typeof inp.dataset.zhPh === "undefined") {
-                inp.dataset.zhPh = inp.getAttribute("placeholder") || "";
-            }
-            inp.setAttribute("placeholder", lang === "en" ? inp.dataset.enPh : inp.dataset.zhPh);
-        }
-
-        // Value swap for buttons/inputs if needed
         var btns = document.querySelectorAll(".rzx-lang-toggle");
         for (var k = 0; k < btns.length; k++) {
             btns[k].textContent = lang === "en" ? "中文" : "EN";
             btns[k].setAttribute("title", lang === "en" ? "切换为中文" : "Switch to English");
         }
 
-        // Keep internal page links carrying ?lang=en when in English mode
         var links = document.querySelectorAll('a[href$=".html"], a[href*=".html?"], a[href*=".html#"]');
         for (var m = 0; m < links.length; m++) {
             var a = links[m];
@@ -75,82 +61,39 @@
         }
     }
 
+    function copyTextWithFeedback(text, btn, okZh, okEn) {
+        var orig = btn.innerHTML;
+        var doneMsg = currentLang === "en" ? okEn : okZh;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+                btn.textContent = doneMsg;
+                setTimeout(function () { btn.innerHTML = orig; }, 2400);
+            });
+        }
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
-        // Bind language toggle buttons
         document.addEventListener("click", function (e) {
             var toggle = e.target.closest(".rzx-lang-toggle");
             if (toggle) {
                 e.preventDefault();
-                var next = currentLang === "zh" ? "en" : "zh";
-                applyLanguage(next);
+                applyLanguage(currentLang === "zh" ? "en" : "zh");
+                return;
             }
-        });
 
-        // Pre-fill quote notes from sessionStorage if synced from CBM calculator
-        var syncedNotes = null;
-        try { syncedNotes = sessionStorage.getItem("rzx_cbm_manifest"); } catch (e) {}
-        var quoteNotes = document.getElementById("rzxQuoteNotes");
-        if (syncedNotes && quoteNotes && !quoteNotes.value) {
-            quoteNotes.value = syncedNotes;
-            try { sessionStorage.removeItem("rzx_cbm_manifest"); } catch (e) {}
-        }
-
-        // 2. Inquiry / Quote Form Submission -> Generates clean copyable bilingual manifest
-        var forms = document.querySelectorAll(".rzx-inquiry-form");
-        forms.forEach(function (form) {
-            form.addEventListener("submit", function (e) {
+            // One-click copy Linyi warehouse receiving info
+            var copyWhBtn = e.target.closest(".rzx-copy-warehouse");
+            if (copyWhBtn) {
                 e.preventDefault();
-                var name = (form.querySelector('[name="client_name"]') || {}).value || "-";
-                var contact = (form.querySelector('[name="client_contact"]') || {}).value || "-";
-                var origin = (form.querySelector('[name="origin_city"]') || {}).value || "山东临沂集货仓 / 青岛港";
-                var serviceEl = form.querySelector('[name="service_type"]');
-                var service = serviceEl && serviceEl.options ? serviceEl.options[serviceEl.selectedIndex].text : "DDP 双清包税";
-                var notes = (form.querySelector('[name="cargo_notes"]') || {}).value || "-";
-
-                var outBox = form.parentElement.querySelector(".rzx-quote-output");
-                if (!outBox) return;
-
-                var manifest = currentLang === "en"
-                    ? [
-                        "=== RUIZHIXIANG (CHINA - JAMAICA) INQUIRY SHEET ===",
-                        "Client / Company : " + name,
-                        "WeChat/WhatsApp  : " + contact,
-                        "Origin / Handover: " + origin,
-                        "Service Channel  : " + service,
-                        "Destination      : Kingston, Jamaica",
-                        "Cargo & Volume   : " + notes
-                    ].join("\n")
-                    : [
-                        "【瑞之象供应链 · 中国—牙买加专线询价单】",
-                        "客户 / 公司名称：" + name,
-                        "微信 / 电话 / WhatsApp：" + contact,
-                        "国内起运 / 交货地：" + origin,
-                        "需求服务渠道：" + service,
-                        "目的港 / 交付地：牙买加 · 金斯顿 (Kingston)",
-                        "货物品名与方数备注：" + notes
-                    ].join("\n");
-
-                var pre = outBox.querySelector("pre");
-                if (pre) pre.textContent = manifest;
-                outBox.classList.remove("d-none");
-            });
-        });
-
-        // Copy manifest button
-        document.addEventListener("click", function (e) {
-            var copyBtn = e.target.closest(".rzx-copy-manifest");
-            if (!copyBtn) return;
-            var box = copyBtn.closest(".rzx-quote-output");
-            var pre = box ? box.querySelector("pre") : null;
-            if (!pre) return;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(pre.textContent).then(function () {
-                    copyBtn.textContent = currentLang === "en" ? "Copied!" : "已复制全文";
-                });
+                var whText = currentLang === "en"
+                    ? "Ruizhixiang Linyi Consolidation Warehouse: C10-105, China Flower & Wood Expo City, Luozhuang District, Linyi, Shandong | Warehouse Tel: 18254982678 | HQ Tel: 18561967618 | Email: Edward.wan@qdrzx.com"
+                    : "【瑞之象国内临沂集货仓收货信息】\n仓库地址：山东省临沂市罗庄区中国花木博览城C10-105\n仓库电话：18254982678\n总部业务电话：18561967618\n业务邮箱：Edward.wan@qdrzx.com";
+                copyTextWithFeedback(whText, copyWhBtn, "已复制临沂仓收货信息", "Copied Warehouse Info!");
+                return;
             }
         });
 
-        // 3. Cases Filter & Modal Inspection (cases.html)
+        // 2. Cases Filter & Modal Inspection (cases.html & index.html)
         var filterBtns = document.querySelectorAll(".case-filter-btn");
         if (filterBtns.length > 0) {
             filterBtns.forEach(function (btn) {
@@ -192,7 +135,7 @@
             modal.show();
         });
 
-        // 4. Interactive CBM Calculator (quote.html)
+        // 3. Pure-Frontend CBM Calculator (quote.html — zero backend storage)
         var cbmBody = document.getElementById("cbmTableBody");
         if (cbmBody) {
             var presets = {
@@ -302,9 +245,9 @@
                 });
             });
 
-            var syncBtn = document.getElementById("cbmSyncToFormBtn");
-            if (syncBtn) {
-                syncBtn.addEventListener("click", function () {
+            var copyCbmBtn = document.getElementById("cbmCopyResultBtn");
+            if (copyCbmBtn) {
+                copyCbmBtn.addEventListener("click", function () {
                     var lines = [];
                     cbmBody.querySelectorAll("tr").forEach(function (r, idx) {
                         var nm = r.querySelector(".cbm-name").value;
@@ -313,25 +256,21 @@
                         var h = r.querySelector(".cbm-h").value;
                         var q = r.querySelector(".cbm-q").value;
                         var kg = r.querySelector(".cbm-kg").value;
-                        lines.push((idx + 1) + ". " + nm + " (" + l + "x" + w + "x" + h + "cm × " + q + ", " + kg + "kg/pc)");
+                        lines.push((idx + 1) + ". " + nm + " (" + l + "×" + w + "×" + h + "cm × " + q + ", " + kg + "kg/pc)");
                     });
-                    var summary = lines.join("; ") + " | Total: " +
-                        document.getElementById("cbmTotalVol").textContent + ", " +
+                    var summary = (currentLang === "en" ? "[China-Jamaica Cargo CBM Summary]\n" : "【中国—牙买加出运货物配柜测算清单】\n") +
+                        lines.join("\n") + "\n" +
+                        (currentLang === "en" ? "Total: " : "合计：") +
+                        document.getElementById("cbmTotalVol").textContent + " / " +
                         document.getElementById("cbmTotalWt").textContent + " -> " +
                         document.getElementById("cbmRecBox").textContent;
-                    var notesInput = document.getElementById("rzxQuoteNotes");
-                    if (notesInput) {
-                        notesInput.value = summary;
-                        notesInput.scrollIntoView({ behavior: "smooth", block: "center" });
-                        notesInput.focus();
-                    }
+                    copyTextWithFeedback(summary, copyCbmBtn, "已复制配柜清单（可直接发给业务员）", "Copied Cargo CBM List!");
                 });
             }
 
             renderRows(presets.solar_mix);
         }
 
-        // Apply initial language after DOM setup
         var initLang = detectInitialLang();
         if (initLang === "en") {
             applyLanguage("en");
